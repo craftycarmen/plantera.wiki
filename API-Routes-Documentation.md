@@ -1,3 +1,4 @@
+# plantsplantsplants
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
@@ -160,7 +161,16 @@ user's information.
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
-      "password": "secret password"
+      "password": "secret password",
+      "accountType": "Buyer",
+      "address": "123 Test St",
+      "city": "Test City",
+      "state": "CA",
+      "zipCode": "94587",
+      "aboutUser": "I love plants!",
+      "profileImage": "image url",
+      "paymentMethod": "paypal",
+      "paymentDetails": "john.smith@gmail.com"
     }
     ```
 
@@ -177,7 +187,16 @@ user's information.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "username": "JohnSmith",
+        "accountType": "Buyer",
+        "address": "123 Test St",
+        "city": "Test City",
+        "state": "CA",
+        "zipCode": "94587",
+        "aboutUser": "I love plants!",
+        "profileImage": "image url",
+        "paymentMethod": "paypal",
+        "paymentDetails": "john.smith@gmail.com"
       }
     }
     ```
@@ -225,21 +244,28 @@ user's information.
         "email": "Invalid email",
         "username": "Username is required",
         "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "lastName": "Last Name is required",
+        "accountType": "Account Type is required",
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "zipCode": "ZIP Code is required",
+        "paymentMethod": "Payment method is required",
+        "paymentDetails": "Payment details is required"
       }
     }
     ```
 
-## SPOTS
+## PLANT LISTINGS
 
-### Get all Spots
+### Get all Plant Listings
 
-Returns all the spots.
+Returns all the plant listings.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/listings
   * Body: none
 
 * Successful Response
@@ -250,36 +276,32 @@ Returns all the spots.
 
     ```json
     {
-      "Spots": [
+      "Listings": [
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
+          "sellerId": 1,
+          "productName": "Monstera",
+          "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
+          "price": 75,
+          "image": "image url",
+          "guideId": 1,
+          "potSize": 8,
+          "stockQty": 1,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36",
         }
       ]
     }
     ```
 
-### Get all Spots owned by the Current User
+### Get all Listings owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the listings owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/current
+  * URL: /api/listings/current
   * Body: none
 
 * Successful Response
@@ -290,36 +312,32 @@ Returns all the spots owned (created) by the current user.
 
     ```json
     {
-      "Spots": [
+      "Listings": [
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
+          "sellerId": 1,
+          "productName": "Monstera",
+          "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
+          "price": 75,
+          "image": "image url",
+          "guideId": 1,
+          "potSize": 8,
+          "stockQty": 1,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36",
         }
       ]
     }
     ```
 
-### Get details of a Spot from an id
+### Get details of a Listing from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a listing specified by its id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/listings/:listingId
   * Body: none
 
 * Successful Response
@@ -330,31 +348,25 @@ Returns the details of a spot specified by its id.
 
     ```json
     {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-      "numReviews": 5,
-      "avgStarRating": 4.5,
-      "SpotImages": [
+        "id": 1,
+        "sellerId": 1,
+        "productName": "Monstera",
+        "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+        "price": 75,
+        "image": "image url",
+        "guideId": 1,
+        "potSize": 8,
+        "stockQty": 1,
+        "createdAt": "2023-11-19 20:39:36",
+        "updatedAt": "2023-11-19 20:39:36",
+      "ListingImages": [
         {
           "id": 1,
           "url": "image url",
-          "preview": true
         },
         {
           "id": 2,
           "url": "image url",
-          "preview": false
         }
       ],
       "Owner": {
@@ -365,7 +377,7 @@ Returns the details of a spot specified by its id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -373,33 +385,31 @@ Returns the details of a spot specified by its id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Listing couldn't be found"
     }
     ```
 
-### Create a Spot
+### Create a Listing
 
-Creates and returns a new spot.
+Creates and returns a new listing.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/listings
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+    "productName": "Monstera",
+    "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+    "price": 75,
+    "image": "image url",
+    "guideId": 1,
+    "potSize": 8,
+    "stockQty": 1,
     }
     ```
 
@@ -413,17 +423,15 @@ Creates and returns a new spot.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "plantName": "Monstera",
+      "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+      "price": 75,
+      "image": "image url",
+      "guideId": 1,
+      "potSize": 8,
+      "stockQty": 1,
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-19 20:39:36"
     }
     ```
 
@@ -437,28 +445,25 @@ Creates and returns a new spot.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+        "plantName": "Plant name is required; must be less than 50 characters",
+        "description": "Description is required; must be less than 300 characters",
+        "price": "Price is required",
+        "image": "A minimum of one image is required",
+        "potSize": "Pot size is required",
+        "stockQty": "Quantity is required; must be at least 1"
       }
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
+### Add an Image to a Listing based on the Listing's id
 
-Create and return a new image for a spot specified by id.
+Create and return a new image for a listing specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/images
+  * URL: /api/listings/:listingId/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -466,7 +471,6 @@ Create and return a new image for a spot specified by id.
     ```json
     {
       "url": "image url",
-      "preview": true
     }
     ```
 
@@ -480,11 +484,10 @@ Create and return a new image for a spot specified by id.
     {
       "id": 1,
       "url": "image url",
-      "preview": true
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -492,34 +495,32 @@ Create and return a new image for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Listing couldn't be found"
     }
     ```
 
-### Edit a Spot
+### Edit a Listing
 
-Updates and returns an existing spot.
+Updates and returns an existing listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/listings/:listingId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "productName": "Monstera Deliciosa",
+      "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+      "price": 50,
+      "image": "image url",
+      "guideId": 1,
+      "potSize": 6,
+      "stockQty": 1,
     }
     ```
 
@@ -533,17 +534,15 @@ Updates and returns an existing spot.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "productName": "Monstera Deliciosa",
+      "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+      "price": 50,
+      "image": "image url",
+      "guideId": 1,
+      "potSize": 6,
+      "stockQty": 1,
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-20 10:06:40"
     }
     ```
 
@@ -557,20 +556,17 @@ Updates and returns an existing spot.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+        "plantName": "Plant name is required; must be less than 50 characters",
+        "description": "Description is required; must be less than 300 characters",
+        "price": "Price is required",
+        "image": "A minimum of one image is required",
+        "potSize": "Pot size is required",
+        "stockQty": "Quantity is required; must be at least 1"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -578,19 +574,19 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Listing couldn't be found"
     }
     ```
 
-### Delete a Spot
+### Delete a Listing
 
-Deletes an existing spot.
+Deletes an existing listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /spots/:spotId
+  * URL: /listings/:listingId
   * Body: none
 
 * Successful Response
@@ -605,7 +601,7 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -613,13 +609,647 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Listing couldn't be found"
     }
     ```
 
-## REVIEWS
+## SHOPPING CART
 
-### Get all Reviews of the Current User
+### Get all Shopping Cart items added by the Current User
+
+Returns all the listings added to the Shopping Cart by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/checkout
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "CartItems": [
+            {
+            "id": 1,
+            "productName": "Monstera",
+            "price": 75,
+            "image": "image url",
+            "stockQty": 1,
+            "cartQty": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+            },
+            {
+            "id": 2,
+            "productName": "Hoya Queen",
+            "price": 75,
+            "image": "image url",
+            "stockQty": 1,
+            "cartQty": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+            }
+        ],
+        "Buyer": {
+            "id": 2,
+            "firstName": "Jane",
+            "lastName": "Doe"
+        },
+    
+    }
+    ```
+
+### Add Listings to Shopping Cart
+
+Creates (adds) and returns items to shopping cart.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/checkout
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Items": [
+            {
+            "id": 1,
+            "cartQty": 1
+            },
+            {
+            "id": 2,
+            "cartQty": 1
+            }
+        ]
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "ShoppingCart": {
+      "Items": [
+        {
+            "id": 1,
+            "sellerId": 1,
+            "plantName": "Monstera",
+            "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my spot, so it needs a new home!",
+            "price": 75,
+            "image": "image url",
+            "guideId": 1,
+            "potSize": 8,
+            "stockQty": 1,
+            "cartQty": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36"
+        },
+        {
+            "id": 2,
+            "productName": "Hoya Queen",
+            "price": 75,
+            "image": "image url",
+            "stockQty": 1,
+            "cartQty": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+        }
+      ],
+        "Buyer": {
+            "id": 2,
+            "firstName": "Jane",
+            "lastName": "Doe"
+        }
+      }
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "stockQty": "Quantity must be higher than 0; requested quantity is higher than available inventory"
+      }
+    }
+    ```
+
+### Edit and Delete Items in Shopping Cart
+
+Updates and returns an existing shopping cart.
+
+* Require Authentication: true
+* Require proper authorization: Shopping cart must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/checkout/:checkoutId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Items": [
+        {
+            "id": 1,
+            "cartQty": 2
+        },
+        {
+            "id": 2,
+            "cartQty": 0
+        }
+      ]
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Items": [
+        {
+            "id": 1,
+            "sellerId": 1,
+            "plantName": "Monstera",
+            "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+            "price": 75,
+            "image": "image url",
+            "guideId": 1,
+            "potSize": 8,
+            "cartQty": 2,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36"
+        }
+      ],
+        "Buyer": {
+            "id": 2,
+            "firstName": "Jane",
+            "lastName": "Doe"
+        }
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "stockQty": "Requested quantity is higher than available inventory"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Shopping Cart with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shopping cart couldn't be found"
+    }
+    ```
+
+
+## SEARCH AND FILTER
+
+Return listings filtered by query parameters.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/listings
+  * Query Parameters
+    * page: integer, minimum: 1, maximum: 10, default: 1
+    * size: integer, minimum: 1, maximum: 20, default: 20
+    * name: varhar, optional
+    * minPotSize: decimal, optional, minimum: 0
+    * maxPotSize: decimal, optional, minimum: 0
+    * minPrice: decimal, optional, minimum: 0
+    * maxPrice: decimal, optional, minimum: 0
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Listings": [
+        {
+          "id": 1,
+          "sellerId": 1,
+          "productName": "Monstera",
+          "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
+          "price": 75,
+          "image": "image url",
+          "guideId": 1,
+          "potSize": 8,
+          "stockQty": 1,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36",
+        }
+      ],
+      "page": 2,
+      "size": 25
+    }
+    ```
+
+* Error Response: Query parameter validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "page": "Page must be greater than or equal to 1",
+        "size": "Size must be greater than or equal to 1",
+        "name": "Name is invalid",
+        "minPotSize": "Minimum pot size must be greater than or equal to 0",
+        "maxPotSize": "Maximum pot size must be greater than or equal to 0",
+        "minPrice": "Minimum price must be greater than or equal to 0",
+        "maxPrice": "Maximum price must be greater than or equal to 0"
+      }
+    }
+    ```
+
+## PLANT GUIDES
+
+### Get all Plant Guides of the Current User
+
+Returns all the guides written by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/guides/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Guides": [
+        {
+          "id": 1,
+          "userId": 1,
+          "title": "Top 5 Pet-Friendly Plants",
+          "description": "A list of pet-friendly plants, from the ultimate pet and plant lover!",
+          "content": "Chinese Money Plant, Money Tree, Hoyas, Rattlesnake Plant, Spider Plant",
+          "votes": 3,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "Author": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "GuideImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ]
+        }
+      ]
+    }
+    ```
+
+### Get details of a Listing from an id
+
+Returns the details of a guide specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/listings/:listingId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Guides": [
+        {
+          "id": 1,
+          "userId": 1,
+          "title": "Top 5 Pet-Friendly Plants",
+          "description": "A list of pet-friendly plants, from the ultimate pet and plant lover!",
+          "content": "Chinese Money Plant, Money Tree, Hoyas, Rattlesnake Plant, Spider Plant",
+          "votes": 3,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "Author": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "GuideImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ]
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
+### Create a Guide
+
+Creates and returns a new guide.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/listings
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "title": "How to Care for Monsteras",
+        "description": "Tips for making your monstera thrive",
+        "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
+        "image": "image url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "How to Care for Monsteras",
+      "description": "Tips for making your monstera thrive",
+      "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
+      "image": "image url",
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "title": "Title is required",
+        "description": "Description is required",
+        "content": "Guide text is required",
+        "image": "Image is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
+### Add an Image to a Guide based on the Guide's id
+
+Create and return a new image for a guide specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Guide must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/guides/:guideId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
+* Error response: Cannot add any more images because there is a maximum of 10
+  images per resource
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached"
+    }
+    ```
+
+### Edit a Guide
+
+Update and return an existing guide.
+
+* Require Authentication: true
+* Require proper authorization: Guide must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/guides/:guideId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Care Guide for Monsteras",
+      "description": "Get your monsteras to thrive with these tips",
+      "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Care Guide for Monsteras",
+      "description": "Get your monsteras to thrive with these tips",
+      "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
+      "votes": 3,
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "title": "Title is required",
+        "description": "Description is required",
+        "content": "Guide text is required",
+        "image": "Image is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
+### Delete a Guide
+
+Delete an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Guide must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/guides/:guideId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
+
+## !BONUS! -- SELLER REVIEWS
+
+### Get all Seller Reviews of the Current User
 
 Returns all the reviews written by the current user.
 
@@ -640,49 +1270,30 @@ Returns all the reviews written by the current user.
       "Reviews": [
         {
           "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "buyerId": 1,
+          "sellerId": 2,
+          "review": "The plant arrived in perfect conditions. A++ for this seller!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "Buyer": {
             "id": 1,
             "firstName": "John",
             "lastName": "Smith"
-          },
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
+          }
         }
       ]
     }
     ```
 
-### Get all Reviews by a Spot's id
+### Get all Reviews by a Seller's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a seller specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/user/:userId/reviews
   * Body: none
 
 * Successful Response
@@ -696,29 +1307,23 @@ Returns all the reviews that belong to a spot specified by id.
       "Reviews": [
         {
           "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "buyerId": 1,
+          "sellerId": 2,
+          "review": "The plant arrived in perfect conditions. A++ for this seller!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "Buyer": {
             "id": 1,
             "firstName": "John",
             "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
+          }
         }
       ]
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Seller with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -726,25 +1331,25 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Seller couldn't be found"
     }
     ```
 
-### Create a Review for a Spot based on the Spot's id
+### Create a Review for a Seller based on the Seller's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new review for a seller specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/user/:userId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "She was so helpful in answering my questions before I bought the plant",
       "stars": 5,
     }
     ```
@@ -758,12 +1363,12 @@ Create and return a new review for a spot specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "buyerId": 1,
+      "sellerId": 2,
+      "review": "She was so helpful in answering my questions before I bought the plant",
       "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-19 20:39:36"
     }
     ```
 
@@ -783,7 +1388,7 @@ Create and return a new review for a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Seller with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -791,11 +1396,11 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Seller couldn't be found"
     }
     ```
 
-* Error response: Review from the current user already exists for the Spot
+* Error response: Review from the current user already exists for the Seller
   * Status Code: 500
   * Headers:
     * Content-Type: application/json
@@ -803,64 +1408,7 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "User already has a review for this spot"
-    }
-    ```
-
-### Add an Image to a Review based on the Review's id
-
-Create and return a new image for a review specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:reviewId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found"
-    }
-    ```
-
-* Error response: Cannot add any more images because there is a maximum of 10
-  images per resource
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached"
+      "message": "User already has a review for this seller"
     }
     ```
 
@@ -879,8 +1427,8 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "review": "Shipping took way too long",
+      "stars": 2,
     }
     ```
 
@@ -893,12 +1441,12 @@ Update and return an existing review.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "buyerId": 1,
+      "sellerId": 2,
+      "review": "Shipping took way too long",
+      "stars": 2,
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-20 10:06:40"
     }
     ```
 
@@ -965,16 +1513,17 @@ Delete an existing review.
     }
     ```
 
-## BOOKINGS
 
-### Get all of the Current User's Bookings
+## !BONUS! -- PLANT GUIDES: COMMENTS
 
-Return all the bookings that the current user has made.
+### Get all of the Current User's Plant Guides comments
+
+Return all the comments that the current user has made on Plant Guides.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/bookings/current
+  * URL: /api/comments/current
   * Body: none
 
 * Successful Response
@@ -985,44 +1534,36 @@ Return all the bookings that the current user has made.
 
     ```json
     {
-      "Bookings": [
+      "Comments": [
         {
           "id": 1,
-          "spotId": 1,
-          "Spot": {
+          "userId": 1,
+          "User": {
             "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
+            "username": "plantl0ver",
             "city": "San Francisco",
             "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
           },
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "guideId": 1,
+          "comment": "This guide is spot on!",
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36"
         }
       ]
     }
     ```
 
-### Get all Bookings for a Spot based on the Spot's id
+### Get all comments based on the Plant Guide's id
 
-Return all the bookings for a spot specified by id.
+Return all the comments for a plant guide specified by id.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/guides/:guideId/comments
   * Body: none
 
-* Successful Response: If you ARE NOT the owner of the spot.
+* Successful Response: 
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -1030,44 +1571,38 @@ Return all the bookings for a spot specified by id.
 
     ```json
     {
-      "Bookings": [
+      "Comments": [
         {
-          "spotId": 1,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20"
-        }
-      ]
-    }
-    ```
-
-* Successful Response: If you ARE the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
+          "guideId": 1,
+          "userId": 1,
+          "User": {
+            "id": 1,
+            "username": "plantl0ver",
+            "city": "San Francisco",
+            "state": "California",
+          },
+          "comment": "This guide is spot on!",
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36"
+        },
         {
+          "guideId": 1,
+          "userId": 2,
           "User": {
             "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
+            "username": "ferns_forever",
+            "city": "Oakland",
+            "state": "California",
           },
-          "id": 1,
-          "spotId": 1,
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "comment": "I'd also add monstera to this list.",
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36"
         }
       ]
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Plant Guide with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1075,25 +1610,23 @@ Return all the bookings for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Plant guide couldn't be found"
     }
     ```
 
-### Create a Booking from a Spot based on the Spot's id
+### Create a comment on a Plant Guide based on the Plant Guide's id
 
-Create and return a new booking from a spot specified by id.
+Create and return a new comment from a plant guide specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Spot must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/guides/:guideId/comments
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "comment": "This guide is terrible!",
     }
     ```
 
@@ -1106,12 +1639,11 @@ Create and return a new booking from a spot specified by id.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "userId": 1,
+      "guideId": 2,
+      "comment": "This guide is terrible!",
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-19 20:39:36"
     }
     ```
 
@@ -1125,12 +1657,12 @@ Create and return a new booking from a spot specified by id.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "endDate": "endDate cannot be on or before startDate"
+        "comment": "Comment is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Guide with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1138,43 +1670,26 @@ Create and return a new booking from a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "message": "Guide couldn't be found"
     }
     ```
 
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Edit a Comment
 
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Edit a Booking
-
-Update and return an existing booking.
+Update and return an existing comment.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user
+* Require proper authorization: Comment must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/bookings/:bookingId
+  * URL: /api/comments/:commentId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+        "comment": "So thankful for this guide!"
     }
     ```
 
@@ -1187,12 +1702,11 @@ Update and return an existing booking.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "userId": 1,
+      "guideId": 2,
+      "comment": "So thankful for this guide!",
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-20 10:06:40"
     }
     ```
 
@@ -1206,12 +1720,12 @@ Update and return an existing booking.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "endDate": "endDate cannot come before startDate"
+        "comment": "Comment is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find a comment with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1219,48 +1733,19 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found"
+      "message": "Comment couldn't be found"
     }
     ```
 
-* Error response: Can't edit a booking that's past the end date
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Delete a Comment
 
-    ```json
-    {
-      "message": "Past bookings can't be modified"
-    }
-    ```
-
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Delete a Booking
-
-Delete an existing booking.
+Delete an existing comment.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user or the
-  Spot must belong to the current user
+* Require proper authorization: Comment must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/bookings/:bookingId
+  * URL: /api/comments/:commentId
   * Body: none
 
 * Successful Response
@@ -1275,7 +1760,7 @@ Delete an existing booking.
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find a comment with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1283,30 +1768,19 @@ Delete an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found"
+      "message": "Comment couldn't be found"
     }
     ```
 
-* Error response: Bookings that have been started can't be deleted
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bookings that have been started can't be deleted"
-    }
-    ```
 
 ## IMAGES
 
-### Delete a Spot Image
+### Delete a Listing Image
 
-Delete an existing image for a Spot.
+Delete an existing image for a Listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: DELETE
   * URL: /api/images/:imageableId
@@ -1324,7 +1798,7 @@ Delete an existing image for a Spot.
     }
     ```
 
-* Error response: Couldn't find a Spot Image with the specified id
+* Error response: Couldn't find a Listing Image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1332,16 +1806,16 @@ Delete an existing image for a Spot.
 
     ```json
     {
-      "message": "Spot Image couldn't be found"
+      "message": "Listing Image couldn't be found"
     }
     ```
 
-### Delete a Review Image
+### Delete a Guide Image
 
-Delete an existing image for a Review.
+Delete an existing image for a Plant Guide.
 
 * Require Authentication: true
-* Require proper authorization: Review must belong to the current user
+* Require proper authorization: Plant Guide must belong to the current user
 * Request
   * Method: DELETE
   * URL: /api/images/:imageableId
@@ -1359,7 +1833,7 @@ Delete an existing image for a Review.
     }
     ```
 
-* Error response: Couldn't find a Review Image with the specified id
+* Error response: Couldn't find a Plant Guide Image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1367,27 +1841,184 @@ Delete an existing image for a Review.
 
     ```json
     {
-      "message": "Review Image couldn't be found"
+      "message": "Plant Guide Image couldn't be found"
     }
     ```
 
-## Add Query Filters to Get All Spots
+### Delete a User Image
 
-Return spots filtered by query parameters.
+Delete an existing image for a User.
+
+* Require Authentication: true
+* Require proper authorization: Plant Guide must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/images/:imageableId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a User Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User Image couldn't be found"
+    }
+    ```
+
+
+## !BONUS! -- ORDERS
+
+### Get all Orders of the Current User
+
+Returns all the orders made by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/orders/current/
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Orders": [
+        {
+            "id": 1,
+            "buyerId": 1,
+            "orderTotal": 150.00,
+            "orderStatus": "Processing",
+            "createdAt": "2023-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+
+### Get all Order Details by a Order id
+
+Returns all the orders that belong to a buyer specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/orders/:orderId/
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "OrderDetails": [
+        "id": 1,
+        "orderId": 1,
+        "OrderItems": [
+          {
+            "listingId": 1,
+            "qty": 1,
+            "price": 75
+          },
+          {
+            "listingId": 2,
+            "qty": 3,
+            "price": 180
+          }
+        ]
+      ]
+    }
+    ```
+
+* Error response: Couldn't find an order with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Order couldn't be found"
+    }
+    ```
+
+
+## !BONUS! -- FAVORITES
+
+### Get all favorites (listings and guides) of the Current User
+
+Returns all the favorites marked by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/favorites/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Favorites": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Top Wishlist Plants"
+          "Listings:" [
+              {
+                "itemId": 2,
+                "itemType": "Listings"
+              },
+              {
+                "itemId": 3,
+                "itemType": "Listings"
+              }
+            ],
+          "Guides:" [
+              {
+                "itemId": 1,
+                "itemType": "Guides"
+              }
+            ],
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+
+### Get all Favorites by a User's id
+
+Returns all the favorites that belong to a user specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
-  * Query Parameters
-    * page: integer, minimum: 1, maximum: 10, default: 1
-    * size: integer, minimum: 1, maximum: 20, default: 20
-    * minLat: decimal, optional
-    * maxLat: decimal, optional
-    * minLng: decimal, optional
-    * maxLng: decimal, optional
-    * minPrice: decimal, optional, minimum: 0
-    * maxPrice: decimal, optional, minimum: 0
+  * URL: /api/user/:userId/favorites
   * Body: none
 
 * Successful Response
@@ -1398,31 +2029,93 @@ Return spots filtered by query parameters.
 
     ```json
     {
-      "Spots": [
+      "Favorites": [
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
+          "userId": 1,
+          "name": "Top Wishlist Plants",
+          "Listings:" [
+              {
+                "itemId": 2,
+                "itemType": "Listings"
+              },
+              {
+                "itemId": 3,
+                "itemType": "Listings"
+              }
+            ],
+          "Guides:" [
+              {
+                "itemId": 1,
+                "itemType": "Guides"
+              }
+            ],
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36",
         }
-      ],
-      "page": 2,
-      "size": 25
+      ]
     }
     ```
 
-* Error Response: Query parameter validation errors
+* Error response: Couldn't find a User with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
+### Create a Favorites list for a user based on the user's id
+
+Create and return a favorites list for a user specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/user/:userId/favorites
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Plants for Mom",
+      "Items": [
+        { 
+          "itemId": 2,
+          "itemType": "Listings"
+        }
+      ]
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Plants for Mom",
+      "Items": [
+        { 
+          "itemId": 2,
+          "itemType": "Listings"
+        }
+      ],
+      "createdAt": "2023-11-19 20:39:36",
+      "updatedAt": "2023-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -1432,14 +2125,54 @@ Return spots filtered by query parameters.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "page": "Page must be greater than or equal to 1",
-        "size": "Size must be greater than or equal to 1",
-        "maxLat": "Maximum latitude is invalid",
-        "minLat": "Minimum latitude is invalid",
-        "minLng": "Maximum longitude is invalid",
-        "maxLng": "Minimum longitude is invalid",
-        "minPrice": "Minimum price must be greater than or equal to 0",
-        "maxPrice": "Maximum price must be greater than or equal to 0"
+        "name": "Name is required; must be less than 50 characters",
       }
+    }
+    ```
+
+* Error response: Couldn't find a User with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
+### Delete a Favorites List
+
+Delete an existing favorites list.
+
+* Require Authentication: true
+* Require proper authorization: Favorites list must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/favorites/:favoriteId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Favorites list with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Favorites list couldn't be found"
     }
     ```
