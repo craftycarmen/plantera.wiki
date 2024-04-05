@@ -1247,6 +1247,116 @@ Delete an existing review.
     ```
 
 
+
+## IMAGES
+
+### Delete a Listing Image
+
+Delete an existing image for a Listing.
+
+* Require Authentication: true
+* Require proper authorization: Listing must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/images/:imageableId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Listing Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Listing Image couldn't be found"
+    }
+    ```
+
+### Delete a Guide Image
+
+Delete an existing image for a Plant Guide.
+
+* Require Authentication: true
+* Require proper authorization: Plant Guide must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/images/:imageableId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Plant Guide Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Plant Guide Image couldn't be found"
+    }
+    ```
+
+### Delete a User Image
+
+Delete an existing image for a User.
+
+* Require Authentication: true
+* Require proper authorization: Plant Guide must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/images/:imageableId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a User Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User Image couldn't be found"
+    }
+    ```
+
+
+
 ## !BONUS! -- SELLER REVIEWS
 
 ### Get all Seller Reviews of the Current User
@@ -1769,114 +1879,6 @@ Delete an existing comment.
     ```json
     {
       "message": "Comment couldn't be found"
-    }
-    ```
-
-
-## IMAGES
-
-### Delete a Listing Image
-
-Delete an existing image for a Listing.
-
-* Require Authentication: true
-* Require proper authorization: Listing must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/images/:imageableId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a Listing Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Listing Image couldn't be found"
-    }
-    ```
-
-### Delete a Guide Image
-
-Delete an existing image for a Plant Guide.
-
-* Require Authentication: true
-* Require proper authorization: Plant Guide must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/images/:imageableId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a Plant Guide Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Plant Guide Image couldn't be found"
-    }
-    ```
-
-### Delete a User Image
-
-Delete an existing image for a User.
-
-* Require Authentication: true
-* Require proper authorization: Plant Guide must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/images/:imageableId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted"
-    }
-    ```
-
-* Error response: Couldn't find a User Image with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User Image couldn't be found"
     }
     ```
 
