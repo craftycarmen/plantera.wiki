@@ -167,7 +167,9 @@ user's information.
       "city": "Test City",
       "state": "CA",
       "zipCode": "94587",
-      "aboutUser": "I love plants!",
+      "bio": "I love plants!",
+      "favPlant": "String of Hearts",
+      "shopDescription": "I sell hella plants in healthy conditions!",
       "profileImage": "image url",
       "paymentMethod": "paypal",
       "paymentDetails": "john.smith@gmail.com"
@@ -193,7 +195,9 @@ user's information.
         "city": "Test City",
         "state": "CA",
         "zipCode": "94587",
-        "aboutUser": "I love plants!",
+        "bio": "I love plants!",
+        "favPlant": "String of Hearts",
+        "shopDescription": "I sell hella plants in healthy conditions!",
         "profileImage": "image url",
         "paymentMethod": "paypal",
         "paymentDetails": "john.smith@gmail.com"
