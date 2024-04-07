@@ -1,1 +1,1 @@
-![db_schema](https://github.com/craftycarmen/plantsplantsplants/assets/131481577/50956627-217a-4871-ab8b-fb1ff9a9cd01)
+![db_schema](https://github.com/craftycarmen/plantsplantsplants/assets/131481577/d76f74f7-6711-45c8-95e2-3fbda0d75cbc)
