@@ -130,10 +130,15 @@ As a user, when I click on the checkout button, I am redirected to the checkout 
     * Plastercard
     * Americana Expresso
   * Enter my payment details (4 numbers)
+  * Click on PLACE MY ORDER
 * On the right, I can:
   * Review my order:
-  * Listing image
-  * Plant name
-  * Pot size I've selected
-  * Quantity of plants from this listing that I've added
-  * Total price
+    * Listing image
+    * Plant name
+    * Pot size I've selected
+    * Quantity of plants from this listing that I've added
+    * Total price
+
+Once I click on PLACE MY ORDER, I am redirected to a page that says THANK YOU!
+
+
