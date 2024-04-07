@@ -1,3 +1,4 @@
+# plantsplantsplants
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
@@ -824,6 +825,59 @@ Updates and returns an existing shopping cart.
       "errors": {
         "stockQty": "Requested quantity is higher than available inventory"
       }
+    }
+    ```
+
+* Error response: Couldn't find a Shopping Cart with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shopping cart couldn't be found"
+    }
+    ```
+
+### Add Orders by Shopping Cart ID
+
+Creates (adds) and returns orders based on shopping cart ID
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/checkout
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Order": {
+          "cartId": 1,
+          "orderTotal": 150.00,
+          "orderStatus": "Processing"
+        }
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Order": {
+          "id": 1,
+          "buyerId": 1,
+          "cartId": 1,
+          "orderTotal": 150.00,
+          "orderStatus": "Processing",
+          "createdAt": "2023-11-19 20:39:36",
+        }
     }
     ```
 
@@ -1886,7 +1940,7 @@ Delete an existing comment.
     ```
 
 
-## !BONUS! -- ORDERS
+## !BONUS! -- ORDER DETAILS
 
 ### Get all Orders of the Current User
 
