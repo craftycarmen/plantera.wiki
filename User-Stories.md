@@ -118,4 +118,22 @@ As a user, I should be able to edit and delete items from the shopping cart moda
 
 ### Users should be able to checkout to "purchase" their items
 
-As a user, when I click on the checkout button, I am redirected to the checkout page
+As a user, when I click on the checkout button, I am redirected to the checkout page:
+* On the left, I can:
+  * Add my shipping address:
+    * Address
+    * City
+    * State
+    * ZIP
+  * Select my payment method:
+    * VIZZA
+    * Plastercard
+    * Americana Expresso
+  * Enter my payment details (4 numbers)
+* On the right, I can:
+  * Review my order:
+  * Listing image
+  * Plant name
+  * Pot size I've selected
+  * Quantity of plants from this listing that I've added
+  * Total price
