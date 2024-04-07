@@ -45,7 +45,7 @@ As a user on an individual listing page by ID, I should be able to:
   * Plant name
   * "from [seller username]" _with seller review average and total number of reviews_
   * Price
-  * Listing description
+  * Description
   * Pot size, with a dropdown of the pot sizes available for the buyer to choose from
   * Quantity, with a - + to allow buyer to choose the quantity
   * Add to Cart button
@@ -63,12 +63,35 @@ As a user on an individual listing page by ID, I should be able to:
     * Member Since: [Month Year]
     * Shop description
 
-### Users should add a listing
+### Users should be able to add a listing
 
-To add a listing, I must be signed up as a seller account. With a seller account, I can find the ADD LISTING link in either the profile dropdown or the SELL page, where I should be able to:
+To add a listing, I must be signed up as a seller account. With a seller account, I can find the MANAGE SHOP page linked in the profile dropdown and the SELL page. On this page, there is an option to ADD LISTING, allowing me to:
 * Fill out an ADD LISTING form, which includes the following fields:
   * Plant name
   * Description
   * Pot size
   * Quantity available
+  * Image
   * Linked guides (optional)
+* Be redirected to the individual listing page upon successful creation
+* See the listing on my profile and shop pages
+
+### Users should be able to edit a listing
+
+To edit a listing, I must own the listing. I can find the MANAGE SHOP page linked in the profile dropdown and the SELL page. On this page, there is an option next to each listing to EDIT LISTING, allowing me to:
+* Update a form with the current listing data pre-populated:
+  * Plant name
+  * Description
+  * Pot size
+  * Quantity available
+  * Image
+  * Linked guides (optional)
+* Be redirected to the individual listing page upon successful update, with the new details listed
+* See the updated listing on my profile and shop pages
+
+### Users should be able to delete a listing
+
+To delete a listing, I must own the listing. I can find the MANAGE SHOP page linked in the profile dropdown and the SELL page. On this page, there is an option next to each listing to DELETE LISTING, allowing me to:
+* Click to delete listing
+* See a modal pop-up where I can click to confirm or cancel the deletion
+
