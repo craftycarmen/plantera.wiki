@@ -62,3 +62,13 @@ As a user on an individual listing page by ID, I should be able to:
     * Location
     * Member Since: [Month Year]
     * Shop description
+
+### Users should add a listing
+
+To add a listing, I must be signed up as a seller account. With a seller account, I can find the ADD LISTING link in either the profile dropdown or the SELL page, where I should be able to:
+* Fill out an ADD LISTING form, which includes the following fields:
+  * Plant name
+  * Description
+  * Pot size
+  * Quantity available
+  * Linked guides (optional)
