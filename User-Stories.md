@@ -5,7 +5,7 @@
 As a user on the index page, I should be able to:
 * See a header across the top with:
   * Logo
-  * Navigation menu
+  * Navigation menu:
     * Shop
     * Inspire
     * Sell
@@ -17,4 +17,20 @@ As a user on the index page, I should be able to:
   * Shop
   * Inspire
   * Sell
-* See latest plant listings
+* See the latest plant listings in a grid format with a link that says MORE..., which goes to the SHOP page
+
+***
+
+## LISTINGS
+
+### Users should be able to view all plant listings
+
+As a user on the SHOP page, I should be able to:
+* See that I'm on the SHOP page, along with a one-liner of what to expect (e.g., Buy plants from fellow plant enthusiasts!)
+* See a grid with a maximum of 4 listings across, displaying:
+  * Plant picture
+  * Plant name
+  * Price
+  * Seller username
+_  * Number of seller reviews and total number of reviews_
+* Can click on each card to go to its individual plant listing
