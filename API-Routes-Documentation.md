@@ -298,7 +298,7 @@ Returns all the plant listings.
     }
     ```
 
-### Get all Listings owned by the Current User
+### Get All Listings Owned by Current User
 
 Returns all the listings owned (created) by the current user.
 
@@ -459,7 +459,7 @@ Creates and returns a new listing.
     }
     ```
 
-### Add an Image to a Listing based on the Listing's id
+### Add an Image to a Listing by Listing id
 
 Create and return a new image for a listing specified by id.
 
@@ -619,7 +619,7 @@ Deletes an existing listing.
 
 ## SHOPPING CART
 
-### Get all Shopping Cart items added by the Current User
+### Get All Shopping Cart items Added by Current User
 
 Returns all the listings added to the Shopping Cart by the current user.
 
@@ -910,7 +910,7 @@ Return listings filtered by query parameters.
 
 ## PLANT GUIDES
 
-### Get all Plant Guides of the Current User
+### Get All Plant Guides by Current User
 
 Returns all the guides written by the current user.
 
@@ -958,7 +958,7 @@ Returns all the guides written by the current user.
     }
     ```
 
-### Get details of a Listing from an id
+### Get Guide Details by Guide ID
 
 Returns the details of a guide specified by its id.
 
@@ -1088,7 +1088,7 @@ Creates and returns a new guide.
     }
     ```
 
-### Add an Image to a Guide based on the Guide's id
+### Add an Image to a Guide by Guide id
 
 Create and return a new image for a guide specified by id.
 
@@ -2180,5 +2180,100 @@ Delete an existing favorites list.
     ```json
     {
       "message": "Favorites list couldn't be found"
+    }
+    ```
+
+## !BONUS! -- GUIDE VOTES
+
+### Get All Votes by Guide ID
+
+Returns the number of votes added Plant Guide by Guide ID
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/guides/:guideID/votes
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "GuideVotes": [
+            {
+            "id": 1,
+            "userId": 1,
+            "guideId": 1,
+            "voteType": "upvote",
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+            },
+            {
+            "id": 2,
+            "userId": 2,
+            "guideId": 1,
+            "voteType": "downvote",
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+            }
+        ]
+    }
+    ```
+
+### Create Vote
+
+Creates (adds) votes to guide.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/guides/:guided/votes
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "GuideVotes": [
+            {
+            "voteType": "downvote",
+            }
+        ]
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "GuideVotes": [
+        {
+            "id": 1,
+            "userId": 2,
+            "guideId": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36"
+        },
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Plant Guide couldn't be found"
     }
     ```
