@@ -95,3 +95,17 @@ To delete a listing, I must own the listing. I can find the MANAGE SHOP page lin
 * Click to delete listing
 * See a modal pop-up where I can click to confirm or cancel the deletion
 
+***
+
+## SHOPPING CART
+
+### Users should be able to view all items added to the shopping cart by the current user
+
+As a user, I should be able to click on the shopping cart icon in the header, where a modal pops up on the right, where I can see all the items I've added to the shopping cart:
+* Sub-header: Shopping Cart
+* Listing image
+* Plant name
+* Pot size I've selected
+* Quantity of plants from this listing that I've added
+* Price
+* Checkout button
