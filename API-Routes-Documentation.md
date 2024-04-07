@@ -849,8 +849,7 @@ Creates (adds) and returns orders based on shopping cart ID
           "zipCode": "94587",
           "paymentMethod": "VIZZA",
           "paymentDetails": 1234,
-          "orderTotal": 150.00,
-          "orderStatus": "Processing"
+          "orderTotal": 150.00
         }
     }
     ```
