@@ -1,4 +1,3 @@
-# plantsplantsplants
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
