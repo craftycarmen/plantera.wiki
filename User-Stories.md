@@ -51,8 +51,14 @@ As a user on an individual listing page by ID, I should be able to:
   * Add to Cart button
 * Horizontal line to end the section
 * Linked Guides section, if the seller included at least one guide to the listing, which includes:
-  * Linked Guides subheader
+  * Sub-header: Linked Guides
   * Wide image of the guide
   * Guide title is placed over the image on the bottom
 * Horizontal line to end the section
-* Meet the seller section, 
+* Meet the seller section, which includes:
+  * Sub-header: Meet [Seller Username], with username linked to user profile
+  * User image on the left
+  * User profile on the right:
+    * Location
+    * Member Since: [Month Year]
+    * Shop description
