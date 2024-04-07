@@ -27,10 +27,11 @@ As a user on the index page, I should be able to:
 
 As a user on the SHOP page, I should be able to:
 * See that I'm on the SHOP page, along with a one-liner of what to expect (e.g., Buy plants from fellow plant enthusiasts!)
-* See a grid with a maximum of 4 listings across, displaying:
+* See a grid with a maximum of 4 listings across and 4 rows of listings, displaying:
   * Plant picture
   * Plant name
   * Price
   * Seller username
-_  * Number of seller reviews and total number of reviews_
+  * _Number of seller reviews and total number of reviews_
 * Can click on each card to go to its individual plant listing
+* Can click on "SEE MORE" to see more listings, if there are more than the 16 shown 
