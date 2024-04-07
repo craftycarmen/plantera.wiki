@@ -109,3 +109,13 @@ As a user, I should be able to click on the shopping cart icon in the header, wh
 * Quantity of plants from this listing that I've added
 * Price
 * Checkout button
+
+### Users should be able to edit and delete items from the shopping cart
+
+As a user, I should be able to edit and delete items from the shopping cart modal by being able to:
+* Increase or decrease quantity (increase only if there is additional stock available)
+* Click the Delete button to remove the item from the cart
+
+### Users should be able to checkout to "purchase" their items
+
+As a user, when I click on the checkout button, I am redirected to the checkout page
