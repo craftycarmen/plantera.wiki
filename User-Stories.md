@@ -11,7 +11,15 @@ As a user on the index page, I should be able to:
     * Sell
   * Icon group:
     * Search icon
+      * Opens a search modal
     * Profile icon
+      * Dropdown if I'm not logged in:
+        * Login link
+        * Sign Up link
+      * Dropdown if I'm logged in:
+        * Hey, [username]!
+        * Profile link
+        * Log out link
     * Shopping cart icon
 * See a photo carousel:
   * Shop
