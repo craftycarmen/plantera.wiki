@@ -751,7 +751,7 @@ Returns all the listings added to the Shopping Cart by the current user.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/checkout
+  * URL: /api/cart
   * Body: none
 
 * Successful Response
@@ -762,6 +762,11 @@ Returns all the listings added to the Shopping Cart by the current user.
 
     ```json
     {
+      "ShoppingCart": {
+        "id": 1,
+        "buyerId": 1,
+        "createdAt": "2023-11-19 20:39:36",
+        "updatedAt": "2023-11-19 20:39:36",
         "CartItems": [
             {
             "id": 1,
@@ -801,13 +806,8 @@ Returns all the listings added to the Shopping Cart by the current user.
             "createdAt": "2023-11-19 20:39:36",
             "updatedAt": "2023-11-19 20:39:36",
             }
-        ],
-        "Buyer": {
-            "id": 2,
-            "firstName": "Jane",
-            "lastName": "Doe"
-        },
-    
+        ]
+      }
     }
     ```
 
@@ -818,14 +818,14 @@ Creates (adds) and returns items to shopping cart.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/checkout
+  * URL: /api/cart
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-        "Items": [
+        "CartItems": [
             {
             "id": 1,
             "cartQty": 1
@@ -847,46 +847,45 @@ Creates (adds) and returns items to shopping cart.
     ```json
     {
       "ShoppingCart": {
-      "Items": [
-        {
-            "id": 1,
-            "sellerId": 1,
-            "plantName": "Monstera",
-            "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my spot, so it needs a new home!",
-            "price": 75,
-            "ListingImages": [
-            {
+        "id": 1,
+        "buyerId": 1,
+        "createdAt": "2023-11-19 20:39:36",
+        "updatedAt": "2023-11-19 20:39:36",
+        "CartItems": [
+          {
               "id": 1,
-              "url": "image url"
-            }, 
-            {
+              "sellerId": 1,
+              "plantName": "Monstera",
+              "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my spot, so it needs a new home!",
+              "price": 75,
+              "ListingImages": [
+              {
+                "id": 1,
+                "url": "image url"
+              }, 
+              {
+                "id": 2,
+                "url": "image url"
+              }, 
+            ],
+              "guideId": 1,
+              "potSize": 8,
+              "stockQty": 1,
+              "cartQty": 1,
+              "createdAt": "2023-11-19 20:39:36",
+              "updatedAt": "2023-11-19 20:39:36"
+          },
+          {
               "id": 2,
-              "url": "image url"
-            }, 
-           ],
-            "guideId": 1,
-            "potSize": 8,
-            "stockQty": 1,
-            "cartQty": 1,
-            "createdAt": "2023-11-19 20:39:36",
-            "updatedAt": "2023-11-19 20:39:36"
-        },
-        {
-            "id": 2,
-            "plantName": "Hoya Queen",
-            "price": 75,
-            "image": "image url",
-            "stockQty": 1,
-            "cartQty": 1,
-            "createdAt": "2023-11-19 20:39:36",
-            "updatedAt": "2023-11-19 20:39:36",
-        }
-      ],
-        "Buyer": {
-            "id": 2,
-            "firstName": "Jane",
-            "lastName": "Doe"
-        }
+              "plantName": "Hoya Queen",
+              "price": 75,
+              "image": "image url",
+              "stockQty": 1,
+              "cartQty": 1,
+              "createdAt": "2023-11-19 20:39:36",
+              "updatedAt": "2023-11-19 20:39:36",
+          }
+        ],
       }
     }
     ```
@@ -914,14 +913,14 @@ Updates and returns an existing shopping cart.
 * Require proper authorization: Shopping cart must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/checkout/:checkoutId
+  * URL: /api/cart/:cartId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "Items": [
+      "CartItems": [
         {
             "id": 1,
             "cartQty": 2
@@ -941,36 +940,36 @@ Updates and returns an existing shopping cart.
   * Body:
 
     ```json
-    {
-      "Items": [
-        {
-            "id": 1,
-            "sellerId": 1,
-            "plantName": "Monstera",
-            "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
-            "price": 75,
-            "ListingImage": [
-            {
+    { "ShoppingCart": {
+        "id": 1,
+        "buyerId": 1,
+        "createdAt": "2023-11-19 20:39:36",
+        "updatedAt": "2023-11-19 20:39:36",
+        "CartItems": [
+          {
               "id": 1,
-              "url": "image url"
-            }, 
-            {
-              "id": 2,
-              "url": "image url"
-            }, 
-           ],
-            "guideId": 1,
-            "potSize": 8,
-            "cartQty": 2,
-            "createdAt": "2023-11-19 20:39:36",
-            "updatedAt": "2023-11-19 20:39:36"
-        }
-      ],
-        "Buyer": {
-            "id": 2,
-            "firstName": "Jane",
-            "lastName": "Doe"
-        }
+              "sellerId": 1,
+              "plantName": "Monstera",
+              "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
+              "price": 75,
+              "ListingImage": [
+              {
+                "id": 1,
+                "url": "image url"
+              }, 
+              {
+                "id": 2,
+                "url": "image url"
+              }, 
+            ],
+              "guideId": 1,
+              "potSize": 8,
+              "cartQty": 2,
+              "createdAt": "2023-11-19 20:39:36",
+              "updatedAt": "2023-11-19 20:39:36"
+          }
+        ],
+      }
     }
     ```
 
