@@ -244,3 +244,13 @@ As a user, I should be able to view other users' profiles, where I should be abl
 * Profile image
 * Listings, with cards laid out similarly to the SHOP page
 * Guides, with cards laid out similarly to the INSPIRE page
+
+***
+
+## BONUSES
+
+### Seller Reviews
+### Plant Guide Comments
+### Order Details
+### Favorites
+### Guide Votes
