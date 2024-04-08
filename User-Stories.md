@@ -218,9 +218,9 @@ To delete a guide, I must own the guide. On my profile page, I can see all the g
 
 ***
 
-### USER PROFILE
+## USER PROFILE
 
-## Users should be able to view user profiles
+### Users should be able to view user profiles
 
 As a user, I should be able to view and edit my profile. When I go to my user profile page, I should be able to:
 * Click on a pencil icon to edit the profile
