@@ -165,7 +165,13 @@ user's information.
       "bio": "I love plants!",
       "favPlant": "String of Hearts",
       "shopDescription": "I sell hella plants in healthy conditions!",
-      "profileImage": "image url",
+      "UserImages": [
+        {
+          "id": 1,
+          "url": 2,
+          "avatar": true
+        }
+      ],
       "paymentMethod": "paypal",
       "paymentDetails": "john.smith@gmail.com"
     }
@@ -189,7 +195,13 @@ user's information.
         "bio": "I love plants!",
         "favPlant": "String of Hearts",
         "shopDescription": "I sell hella plants in healthy conditions!",
-        "profileImage": "image url",
+        "UserImages": [
+          {
+            "id": 1,
+            "url": 2,
+            "avatar": true
+          }
+        ],
         "paymentMethod": "paypal",
         "paymentDetails": "john.smith@gmail.com"
       }
@@ -274,7 +286,13 @@ Returns the details of a user specified by its id.
         "bio": "I love plants!",
         "favPlant": "String of Hearts",
         "shopDescription": "I sell hella plants in healthy conditions!",
-        "profileImage": "image url",
+        "UserImages": [
+            {
+              "id": 1,
+              "url": 2,
+              "avatar": true
+            }
+          ],
         "createdAt": "2023-11-19 20:39:36",
         "updatedAt": "2023-11-19 20:39:36",
         "Listings": [
