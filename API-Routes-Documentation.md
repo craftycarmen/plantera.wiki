@@ -365,7 +365,21 @@ Returns all the plant listings.
           "productName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
-          "image": "image url",
+          "ListingImages": [
+            {
+               "id": 1,
+               "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ],
+          "Seller": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          }
           "guideId": 1,
           "potSize": 8,
           "stockQty": 1,
@@ -459,7 +473,7 @@ Returns the details of a listing specified by its id.
           "url": "image url",
         }
       ],
-      "Owner": {
+      "Seller": {
         "id": 1,
         "firstName": "John",
         "lastName": "Smith"
@@ -519,7 +533,7 @@ Creates and returns a new listing.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
+      "sellerId": 1,
       "plantName": "Monstera",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 75,
@@ -533,6 +547,11 @@ Creates and returns a new listing.
               "url": "image url"
             }, 
           ],
+      "Seller": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith"
+      },
       "guideId": 1,
       "potSize": 8,
       "stockQty": 1,
@@ -639,7 +658,7 @@ Updates and returns an existing listing.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
+      "sellerId": 1,
       "productName": "Monstera Deliciosa",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 50,
