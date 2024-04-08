@@ -210,10 +210,37 @@ To edit a guide, I must own the guide. On my profile page, I can see all the gui
 * Be redirected to the individual guide page upon successful update, with the new details listed
 * See the updated guide on my profile and guide pages
 
-### Users should be able to delete a listing
+### Users should be able to delete a guide
 
 To delete a guide, I must own the guide. On my profile page, I can see all the guides I've written, where there is an option next to each guide that says DELETE GUIDE, allowing me to:
 * Click to delete guide
 * See a modal pop-up where I can click to confirm or cancel the deletion
 
 ***
+
+### USER PROFILE
+
+## Users should be able to view user profiles
+
+As a user, I should be able to view and edit my profile. When I go to my user profile page, I should be able to:
+* Click on a pencil icon to edit the profile
+* Update a form with the current profile data pre-populated:
+  * First name
+  * Last name
+  * Account type
+  * Bio
+  * Favorite Plant
+  * Profile image
+  * Shop description (if a seller account)
+* Be redirected to my profile page upon successful update, with the new details listed
+
+As a user, I should be able to view other users' profiles, where I should be able to view their:
+* Username
+* First name
+* Last name initial
+* Bio
+* Favorite plant
+* Shop description (if a seller account)
+* Profile image
+* Listings, with cards laid out similarly to the SHOP page
+* Guides, with cards laid out similarly to the INSPIRE page
