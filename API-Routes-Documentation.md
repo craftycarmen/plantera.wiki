@@ -573,7 +573,7 @@ Creates and returns a new listing.
         "plantName": "Plant name is required; must be less than 50 characters",
         "description": "Description is required; must be less than 300 characters",
         "price": "Price is required",
-        "image": "A minimum of one image is required",
+        "ListingImages": "A minimum of one image is required",
         "potSize": "Pot size is required",
         "stockQty": "Quantity is required; must be at least 1"
       }
@@ -642,7 +642,6 @@ Updates and returns an existing listing.
       "plantName": "Monstera Deliciosa",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 50,
-      "image": "image url",
       "guideId": 1,
       "potSize": 6,
       "stockQty": 1,
@@ -662,7 +661,12 @@ Updates and returns an existing listing.
       "plantName": "Monstera Deliciosa",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 50,
-      "image": "image url",
+      "ListingImages": [
+        {
+        "id": 1,
+        "url": "image url"
+        }
+      ],
       "guideId": 1,
       "potSize": 6,
       "stockQty": 1,
@@ -684,7 +688,7 @@ Updates and returns an existing listing.
         "plantName": "Plant name is required; must be less than 50 characters",
         "description": "Description is required; must be less than 300 characters",
         "price": "Price is required",
-        "image": "A minimum of one image is required",
+        "ListingImages": "A minimum of one image is required",
         "potSize": "Pot size is required",
         "stockQty": "Quantity is required; must be at least 1"
       }
@@ -763,7 +767,16 @@ Returns all the listings added to the Shopping Cart by the current user.
             "id": 1,
             "plantName": "Monstera",
             "price": 75,
-            "image": "image url",
+            "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+           ],
             "stockQty": 1,
             "cartQty": 1,
             "createdAt": "2023-11-19 20:39:36",
@@ -773,7 +786,16 @@ Returns all the listings added to the Shopping Cart by the current user.
             "id": 2,
             "plantName": "Hoya Queen",
             "price": 75,
-            "image": "image url",
+            "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+            ],
             "stockQty": 1,
             "cartQty": 1,
             "createdAt": "2023-11-19 20:39:36",
@@ -832,7 +854,16 @@ Creates (adds) and returns items to shopping cart.
             "plantName": "Monstera",
             "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my spot, so it needs a new home!",
             "price": 75,
-            "image": "image url",
+            "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+           ],
             "guideId": 1,
             "potSize": 8,
             "stockQty": 1,
@@ -918,7 +949,16 @@ Updates and returns an existing shopping cart.
             "plantName": "Monstera",
             "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
             "price": 75,
-            "image": "image url",
+            "ListingImage": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+           ],
             "guideId": 1,
             "potSize": 8,
             "cartQty": 2,
@@ -1079,7 +1119,16 @@ Return listings filtered by query parameters.
           "plantName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
-          "image": "image url",
+          "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+           ],
           "guideId": 1,
           "potSize": 8,
           "stockQty": 1,
@@ -1145,8 +1194,7 @@ Returns all the plant guides.
           "updatedAt": "2023-11-19 20:39:36" ,
           "Author": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "username": "plantlover"
           },
           "GuideImages": [
             {
@@ -1206,8 +1254,7 @@ Returns all the guides written by the current user.
           "updatedAt": "2023-11-19 20:39:36" ,
           "Author": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "username": "plantlover"
           },
           "GuideImages": [
             {
@@ -1254,8 +1301,7 @@ Returns the details of a guide specified by its id.
           "updatedAt": "2023-11-19 20:39:36" ,
           "Author": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "username": "plantlover"
           },
           "GuideImages": [
             {
@@ -1301,7 +1347,16 @@ Creates and returns a new guide.
         "title": "How to Care for Monsteras",
         "description": "Tips for making your monstera thrive",
         "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
-        "image": "image url"
+        "GuideImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+           ],
     }
     ```
 
@@ -1318,7 +1373,20 @@ Creates and returns a new guide.
       "title": "How to Care for Monsteras",
       "description": "Tips for making your monstera thrive",
       "content": "The monstera loves medium indirect light and needs to be watered every 1-2 weeks. It thrives on more humid conditions, but normal room humidity will do as long as you give it a mist every once in a while.",
-      "image": "image url",
+      "GuideImages": [
+        {
+           "id": 1,
+           "url": "image url"
+        }, 
+        {
+           "id": 2,
+           "url": "image url"
+        }, 
+      ],
+      "Author": {
+        "id:" 1,
+        "username": "plantlover"
+      },
       "createdAt": "2023-11-19 20:39:36",
       "updatedAt": "2023-11-19 20:39:36"
     }
@@ -1337,7 +1405,7 @@ Creates and returns a new guide.
         "title": "Title is required",
         "description": "Description is required",
         "content": "Guide text is required",
-        "image": "Image is required"
+        "GuideImages": "Image is required"
       }
     }
     ```
@@ -1464,7 +1532,7 @@ Update and return an existing guide.
         "title": "Title is required",
         "description": "Description is required",
         "content": "Guide text is required",
-        "image": "Image is required"
+        "GuideImages": "Image is required"
       }
     }
     ```
@@ -1483,7 +1551,7 @@ Update and return an existing guide.
 
 ### Delete a Guide
 
-Delete an existing review.
+Delete an existing guide.
 
 * Require Authentication: true
 * Require proper authorization: Guide must belong to the current user
