@@ -1,3 +1,4 @@
+# plantsplantsplants
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
@@ -247,6 +248,97 @@ user's information.
     }
     ```
 
+### Get details of a user from an id
+
+Returns the details of a user specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/users/:userId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+        "username": "JohnSmith",
+        "accountType": "Buyer",
+        "bio": "I love plants!",
+        "favPlant": "String of Hearts",
+        "shopDescription": "I sell hella plants in healthy conditions!",
+        "profileImage": "image url",
+        "createdAt": "2023-11-19 20:39:36",
+        "updatedAt": "2023-11-19 20:39:36",
+        "Listings": [
+          {
+            "id": 1,
+            "sellerId": 1,
+            "productName": "Monstera",
+            "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
+            "price": 75,
+            "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ],
+            "guideId": 1,
+            "potSize": 8,
+            "stockQty": 1,
+            "createdAt": "2023-11-19 20:39:36",
+            "updatedAt": "2023-11-19 20:39:36",
+         }
+       ],
+      "Guides": [
+        {
+          "id": 1,
+          "userId": 1,
+          "title": "Top 5 Pet-Friendly Plants",
+          "description": "A list of pet-friendly plants, from the ultimate pet and plant lover!",
+          "content": "Chinese Money Plant, Money Tree, Hoyas, Rattlesnake Plant, Spider Plant",
+          "votes": 3,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "GuideImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ]
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a user with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User couldn't be found"
+    }
+    ```
+
 ## PLANT LISTINGS
 
 ### Get all Plant Listings
@@ -310,7 +402,16 @@ Returns all the listings owned (created) by the current user.
           "productName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
-          "image": "image url",
+          "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ],
           "guideId": 1,
           "potSize": 8,
           "stockQty": 1,
@@ -344,7 +445,6 @@ Returns the details of a listing specified by its id.
         "productName": "Monstera",
         "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
         "price": 75,
-        "image": "image url",
         "guideId": 1,
         "potSize": 8,
         "stockQty": 1,
@@ -397,7 +497,14 @@ Creates and returns a new listing.
     "productName": "Monstera",
     "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
     "price": 75,
-    "image": "image url",
+    "ListingImages": [
+        {
+          "url": "image url"
+        }, 
+        {
+         "url": "image url"
+        }, 
+     ],
     "guideId": 1,
     "potSize": 8,
     "stockQty": 1,
@@ -417,7 +524,16 @@ Creates and returns a new listing.
       "plantName": "Monstera",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 75,
-      "image": "image url",
+      "ListingImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ],
       "guideId": 1,
       "potSize": 8,
       "stockQty": 1,
@@ -980,6 +1096,67 @@ Return listings filtered by query parameters.
     ```
 
 ## PLANT GUIDES
+
+### Get All Plant Guides
+
+Returns all the plant guides.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/guides
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Guides": [
+        {
+          "id": 1,
+          "userId": 1,
+          "title": "Top 5 Pet-Friendly Plants",
+          "description": "A list of pet-friendly plants, from the ultimate pet and plant lover!",
+          "content": "Chinese Money Plant, Money Tree, Hoyas, Rattlesnake Plant, Spider Plant",
+          "votes": 3,
+          "createdAt": "2023-11-19 20:39:36",
+          "updatedAt": "2023-11-19 20:39:36" ,
+          "Author": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "GuideImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }, 
+            {
+              "id": 2,
+              "url": "image url"
+            }, 
+          ]
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Guide with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Guide couldn't be found"
+    }
+    ```
+
 
 ### Get All Plant Guides by Current User
 
