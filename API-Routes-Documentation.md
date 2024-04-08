@@ -281,7 +281,7 @@ Returns the details of a user specified by its id.
           {
             "id": 1,
             "sellerId": 1,
-            "productName": "Monstera",
+            "plantName": "Monstera",
             "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
             "price": 75,
             "ListingImages": [
@@ -362,7 +362,7 @@ Returns all the plant listings.
         {
           "id": 1,
           "sellerId": 1,
-          "productName": "Monstera",
+          "plantName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
           "ListingImages": [
@@ -379,7 +379,7 @@ Returns all the plant listings.
             "id": 1,
             "firstName": "John",
             "lastName": "Smith"
-          }
+          },
           "guideId": 1,
           "potSize": 8,
           "stockQty": 1,
@@ -412,7 +412,7 @@ Returns all the listings owned (created) by the current user.
         {
           "id": 1,
           "sellerId": 1,
-          "productName": "Monstera",
+          "plantName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
           "ListingImages": [
@@ -455,7 +455,7 @@ Returns the details of a listing specified by its id.
     {
         "id": 1,
         "sellerId": 1,
-        "productName": "Monstera",
+        "plantName": "Monstera",
         "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
         "price": 75,
         "guideId": 1,
@@ -507,7 +507,7 @@ Creates and returns a new listing.
 
     ```json
     {
-    "productName": "Monstera",
+    "plantName": "Monstera",
     "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
     "price": 75,
     "ListingImages": [
@@ -639,7 +639,7 @@ Updates and returns an existing listing.
 
     ```json
     {
-      "productName": "Monstera Deliciosa",
+      "plantName": "Monstera Deliciosa",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 50,
       "image": "image url",
@@ -659,7 +659,7 @@ Updates and returns an existing listing.
     {
       "id": 1,
       "sellerId": 1,
-      "productName": "Monstera Deliciosa",
+      "plantName": "Monstera Deliciosa",
       "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot. It has unfortunately getting too large for my home, so it needs a new home!",
       "price": 50,
       "image": "image url",
@@ -761,7 +761,7 @@ Returns all the listings added to the Shopping Cart by the current user.
         "CartItems": [
             {
             "id": 1,
-            "productName": "Monstera",
+            "plantName": "Monstera",
             "price": 75,
             "image": "image url",
             "stockQty": 1,
@@ -771,7 +771,7 @@ Returns all the listings added to the Shopping Cart by the current user.
             },
             {
             "id": 2,
-            "productName": "Hoya Queen",
+            "plantName": "Hoya Queen",
             "price": 75,
             "image": "image url",
             "stockQty": 1,
@@ -842,7 +842,7 @@ Creates (adds) and returns items to shopping cart.
         },
         {
             "id": 2,
-            "productName": "Hoya Queen",
+            "plantName": "Hoya Queen",
             "price": 75,
             "image": "image url",
             "stockQty": 1,
@@ -1076,7 +1076,7 @@ Return listings filtered by query parameters.
         {
           "id": 1,
           "sellerId": 1,
-          "productName": "Monstera",
+          "plantName": "Monstera",
           "description": "This is a full grown monstera in an 8-inch pot in soil, comes with the pot!",
           "price": 75,
           "image": "image url",
