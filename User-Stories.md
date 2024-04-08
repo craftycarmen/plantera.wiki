@@ -233,6 +233,8 @@ As a user, I should be able to view and edit my profile. When I go to my user pr
   * Profile image
   * Shop description (if a seller account)
 * Be redirected to my profile page upon successful update, with the new details listed
+* View my listings, with the options to edit and delete
+* View my guides, with the options to edit and delete
 
 As a user, I should be able to view other users' profiles, where I should be able to view their:
 * Username
