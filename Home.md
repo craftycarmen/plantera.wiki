@@ -1,1 +1,1 @@
-Welcome to the plantsplantsplants wiki!
+Welcome to the plantera wiki!
